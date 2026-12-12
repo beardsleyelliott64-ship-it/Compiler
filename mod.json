@@ -1,0 +1,10 @@
+{
+  "name": "Phantom Gorilla Tag Info",
+  "id": "phantom.gt.info",
+  "author": "Phantom",
+  "version": "0.1.0",
+  "packageId": "com.AnotherAxiom.GorillaTag",
+  "description": "A lightweight information-plugin base for Gorilla Tag. This build registers with QuestLoader and logs lifecycle status; it does not yet display an in-game overlay.",
+  "modloader": "QuestLoader",
+  "library": "libPhantomGTInfo.so"
+}

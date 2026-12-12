@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(PhantomGTInfo LANGUAGES CXX)
+add_library(PhantomGTInfo SHARED src/main.cpp)
+target_include_directories(PhantomGTInfo PRIVATE include)
+target_compile_features(PhantomGTInfo PRIVATE cxx_std_20)
+target_compile_options(PhantomGTInfo PRIVATE -fvisibility=hidden -Wall -Wextra)
+target_link_libraries(PhantomGTInfo PRIVATE log)
+set_target_properties(PhantomGTInfo PROPERTIES OUTPUT_NAME "PhantomGTInfo")
