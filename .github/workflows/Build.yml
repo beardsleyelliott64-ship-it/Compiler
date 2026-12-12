@@ -1,0 +1,53 @@
+name: Build Quest Plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Compile ARM64 Plugin
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r27c
+
+      - name: Download QuestLoader header
+        run: |
+          mkdir -p include
+          curl -L --fail \
+            https://raw.githubusercontent.com/sc2ad/QuestLoader/master/libmodloader/src/modloader.hpp \
+            -o include/modloader.hpp
+
+      - name: Configure ARM64 build
+        run: |
+          cmake -S . -B build \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile plugin
+        run: cmake --build build --config Release
+
+      - name: Package QMOD
+        run: |
+          mkdir -p package
+          cp build/libPhantomGTInfo.so package/
+          cp mod.json package/
+          cd package
+          zip -9 ../Phantom-GT-Info.qmod mod.json libPhantomGTInfo.so
+
+      - name: Upload compiled plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Phantom-GT-Info
+          path: Phantom-GT-Info.qmod
